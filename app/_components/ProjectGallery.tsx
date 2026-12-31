@@ -9,22 +9,21 @@ export default function ProjectGallery() {
       <h1 className="sr-only">Studio TAMA — Projects</h1>
       <div className="home-gallery">
         {projects.map((project, index) => (
-          <ViewTransition
-            key={project.slug}
-            name={`project-${project.slug}`}
-            share="project-morph"
-          >
-            <Link href={`/projects/${project.slug}`}>
-              <Image
-                src={project.cover.src}
-                alt={`${project.name} ${project.place}`}
-                fill
-                loading={index < 3 ? "eager" : "lazy"}
-                sizes="(min-width: 1920px) 566px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
-                className="object-cover"
-              />
-            </Link>
-          </ViewTransition>
+          <Link key={project.slug} href={`/projects/${project.slug}`}>
+            <ViewTransition name={`project-${project.slug}`} share="project-morph">
+              <span className="gallery-photo">
+                <Image
+                  src={project.cover.src}
+                  alt=""
+                  fill
+                  loading={index < 3 ? "eager" : "lazy"}
+                  sizes="(min-width: 1920px) 566px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                  className="object-cover"
+                />
+              </span>
+            </ViewTransition>
+            <span className="gallery-caption">{project.name} {project.place}</span>
+          </Link>
         ))}
       </div>
       <style>{`
@@ -44,10 +43,23 @@ export default function ProjectGallery() {
         }
         .home-gallery > a {
           display: block;
+          min-width: 0;
+          outline-offset: 5px;
+        }
+        .gallery-photo {
+          display: block;
           position: relative;
           aspect-ratio: 3 / 4;
           background: var(--tint);
-          outline-offset: 5px;
+        }
+        .gallery-caption {
+          display: block;
+          margin-top: clamp(10px, 0.8vw, 15px);
+          font-size: clamp(14px, 1.05vw, 16px);
+          font-weight: 500;
+          line-height: 1.4;
+          letter-spacing: -0.01em;
+          overflow-wrap: anywhere;
         }
         @media (min-width: 640px) {
           .home-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
