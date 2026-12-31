@@ -117,7 +117,7 @@ export default async function ProjectPage({ params }: Props) {
       </details>
       <nav aria-label="Projects" className="mt-16 grid grid-cols-[1fr_auto_1fr] items-center gap-4 pb-12 text-[13px] md:mt-24 md:text-[14px]">
         <Link className="truncate" href={`/projects/${prev.slug}`}>← {prev.name} {prev.place}</Link>
-        <Link href="/projects">Projects</Link>
+        <Link href="/">Projects</Link>
         <Link className="truncate text-right" href={`/projects/${next.slug}`}>{next.name} {next.place} →</Link>
       </nav>
       <style>{`

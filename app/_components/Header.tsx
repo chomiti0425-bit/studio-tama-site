@@ -9,7 +9,7 @@ import Logo from "./Logo";
 
 // 상단 메뉴예요. 지금 보고 있는 메뉴는 괄호로 감싸져요. 예) (Projects)
 const menu = [
-  { label: "Projects", href: "/projects" },
+  { label: "Projects", href: "/" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -19,7 +19,9 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+    href === "/"
+      ? pathname === "/" || pathname === "/projects" || pathname.startsWith("/projects/")
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="site-header fixed left-0 top-0 z-50 w-full bg-paper">

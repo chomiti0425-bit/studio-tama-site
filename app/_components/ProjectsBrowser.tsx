@@ -3,57 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { type Project, projects, projectYear } from "@/data/projects";
-import ProjectCard from "./ProjectCard";
 
-// 주소의 ?view=index 값을 브라우저에서 읽어 목록을 보여줍니다.
-// (GitHub Pages처럼 서버가 없는 곳에서도 동작하게 하려고 브라우저에서 처리해요)
-export default function ProjectsBrowser() {
+export default function ProjectsBrowser({ children }: { children: ReactNode }) {
   const params = useSearchParams();
-  return <ProjectsView view={params.get("view") ?? undefined} />;
-}
-
-export function ProjectsView({ view }: { view?: string }) {
-  const indexView = view === "index" ? "index" : undefined;
-  const list = projects;
+  if (params.get("view") !== "index") return children;
 
   return (
-    <>
-      <div className="rise mb-8 flex justify-end text-[15px] [animation-delay:150ms]">
-        <nav className="flex gap-4">
-          {[
-            { label: "Grid", href: "/projects", value: undefined },
-            { label: "Index", href: "/projects?view=index", value: "index" },
-          ].map((option) => (
-            <Link
-              key={option.label}
-              href={option.href}
-              scroll={false}
-              className={
-                indexView === option.value
-                  ? "text-ink"
-                  : "text-mute hover:text-ink"
-              }
-            >
-              {indexView === option.value ? `(${option.label})` : option.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-
-      {indexView ? (
-        <ProjectIndex list={list} />
-      ) : (
-        <div className="card-grid grid grid-cols-1 gap-x-2.5 gap-y-8 sm:grid-cols-2 md:gap-y-10 lg:grid-cols-3">
-          {list.map((project) => (
-            <div key={project.slug} className="reveal">
-              <ProjectCard project={project} />
-            </div>
-          ))}
-        </div>
-      )}
-    </>
+    <main className="wrap flex-1 pb-20 md:pb-28">
+      <h1 className="sr-only">Studio TAMA — Project Index</h1>
+      <nav aria-label="Project view" className="flex h-[clamp(40px,6vw,116px)] items-center justify-end text-sm font-normal">
+        <Link href="/" className="py-2 text-neutral-600 hover:text-ink">Grid</Link>
+      </nav>
+      <ProjectIndex list={projects} />
+    </main>
   );
 }
 
