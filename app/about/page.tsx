@@ -141,7 +141,7 @@ export default function AboutPage() {
                             href={`/projects/${project.slug}`}
                             className="text-mute hover:text-ink"
                           >
-                            {project.name} {project.place}
+                            {project.displayName}
                           </Link>
                         )}
                       </span>

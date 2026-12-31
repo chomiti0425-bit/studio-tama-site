@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject(slug);
   if (!project) return {};
   return {
-    title: `${project.name} ${project.place}`,
+    title: project.displayName,
     description: project.concept?.lead ?? project.concept?.body[0],
   };
 }
@@ -35,7 +35,7 @@ export default async function ProjectPage({ params }: Props) {
   const index = projects.indexOf(project);
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
-  const alt = `${project.name} ${project.place}`;
+  const alt = project.displayName;
   const press = pressFor(project.slug);
 
   const details = [
@@ -116,9 +116,9 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </details>
       <nav aria-label="Projects" className="mt-16 grid grid-cols-[1fr_auto_1fr] items-center gap-4 pb-12 text-[13px] md:mt-24 md:text-[14px]">
-        <Link className="truncate" href={`/projects/${prev.slug}`}>← {prev.name} {prev.place}</Link>
+        <Link className="truncate" href={`/projects/${prev.slug}`}>← {prev.displayName}</Link>
         <Link href="/">Projects</Link>
-        <Link className="truncate text-right" href={`/projects/${next.slug}`}>{next.name} {next.place} →</Link>
+        <Link className="truncate text-right" href={`/projects/${next.slug}`}>{next.displayName} →</Link>
       </nav>
       <style>{`
         body:has(.project-view) .site-header > .wrap, .project-view {

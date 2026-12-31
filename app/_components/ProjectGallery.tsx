@@ -22,7 +22,7 @@ export default function ProjectGallery() {
                 />
               </span>
             </ViewTransition>
-            <span className="gallery-caption">{project.name} {project.place}</span>
+            <span className="gallery-caption">{project.displayName}</span>
           </Link>
         ))}
       </div>

@@ -49,12 +49,15 @@ type Info = {
 
 // data에 적는 모양
 type ProjectEntry = Info & {
+  // 지점이나 행사명으로 구분할 때만 브랜드명 뒤에 붙여요.
+  titleSuffix?: string;
   cover?: string;
   sections?: { title?: string; text?: string; textKo?: string; photos: string[] }[];
 };
 
 // 화면에서 쓰는 모양 (사진 크기까지 채워진 것)
 export type Project = Info & {
+  displayName: string;
   cover: ProjectImage;
   sections: ProjectSection[];
 };
@@ -65,6 +68,7 @@ const entries: ProjectEntry[] = [
     slug: "musinsa-songdo",
     name: "MUSINSA STORE",
     place: "Songdo Triple Street",
+    titleSuffix: "Triple Street",
     client: "MUSINSA",
     category: "Retail",
     type: "Multi-Brand Select Shop",
@@ -76,6 +80,7 @@ const entries: ProjectEntry[] = [
     slug: "hieta",
     name: "HIETA",
     place: "Pop-up Store, The Hyundai Seoul",
+    titleSuffix: "Pop-up Store",
     client: "HIETA",
     category: "Retail",
     type: "Pop-up Retail",
@@ -98,6 +103,7 @@ const entries: ProjectEntry[] = [
     slug: "musinsa-ak-suwon",
     name: "MUSINSA STORE",
     place: "AK Suwon",
+    titleSuffix: "AK Suwon",
     client: "MUSINSA",
     category: "Retail",
     type: "Multi-Brand Select Shop",
@@ -109,6 +115,7 @@ const entries: ProjectEntry[] = [
     slug: "musinsa-mnfs",
     name: "MUSINSA MNFS",
     place: "Pop-up Store, Seongsu",
+    titleSuffix: "Pop-up Store",
     client: "MUSINSA",
     category: "Retail",
     type: "Pop-up Retail",
@@ -221,6 +228,7 @@ const entries: ProjectEntry[] = [
     slug: "verish-anguk",
     name: "VERISH",
     place: "Anguk Flagship Store",
+    titleSuffix: "Anguk Flagship Store",
     client: "VERISH",
     category: "Retail",
     type: "Flagship Store",
@@ -275,6 +283,7 @@ const entries: ProjectEntry[] = [
     slug: "verish-starfield",
     name: "VERISH",
     place: "Starfield Pop-up",
+    titleSuffix: "Starfield Pop-up",
     client: "VERISH",
     category: "Retail",
     type: "Pop-up Retail",
@@ -336,6 +345,7 @@ const entries: ProjectEntry[] = [
     slug: "andersson-bell-hyundai-pangyo",
     name: "ADSB ANDERSSON BELL",
     place: "Hyundai Pangyo",
+    titleSuffix: "Hyundai Pangyo",
     client: "ADSB ANDERSSON BELL",
     category: "Retail",
     type: "Showroom",
@@ -363,6 +373,7 @@ const entries: ProjectEntry[] = [
     slug: "andersson-bell-the-hyundai-seoul",
     name: "ADSB ANDERSSON BELL",
     place: "The Hyundai Seoul",
+    titleSuffix: "The Hyundai Seoul",
     client: "ADSB ANDERSSON BELL",
     category: "Retail",
     type: "Showroom",
@@ -414,7 +425,7 @@ function photo(slug: string, file: string): ProjectImage {
   };
 }
 
-function build({ cover, sections, ...info }: ProjectEntry): Project {
+function build({ cover, sections, titleSuffix, ...info }: ProjectEntry): Project {
   const files = Object.keys(photoSizes[info.slug] ?? {});
   const coverFile = cover ?? files[0];
   if (!coverFile) {
@@ -425,6 +436,7 @@ function build({ cover, sections, ...info }: ProjectEntry): Project {
   ];
   return {
     ...info,
+    displayName: titleSuffix ? `${info.name} ${titleSuffix}` : info.name,
     cover: photo(info.slug, coverFile),
     sections: groups.map(({ photos, ...text }) => ({
       ...text,
