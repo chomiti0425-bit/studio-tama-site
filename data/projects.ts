@@ -191,25 +191,25 @@ const entries: ProjectEntry[] = [
     },
     sections: [
       {
-        photos: ["02.jpg"],
+        photos: ["02.jpg", "02a.webp"],
       },
       {
         title: "Facade & VMD Zone",
         text: "From outside, an angled facade draws the eye inward, and the central VMD reveals the flow of styles the store proposes. Built like cassettes, the VMD recalls the night before wearing a favorite outfit, carefully styled and hung in the closet.",
         textKo: "외부에서는 정각이 아닌 형태의 파사드가 시선을 내부로 유도하며, 중심에 배치된 VMD를 통해 매장이 제안하는 스타일의 흐름을 드러냅니다. 카세트 방식으로 구성된 VMD는 마치 가장 아끼는 옷을 입기 전날, 정성스럽게 코디해 옷장에 걸어둔 듯한 상태를 연상시킵니다.",
-        photos: ["03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg"],
+        photos: ["03.jpg", "04.jpg", "04a.webp", "05.jpg", "06.jpg", "07.jpg"],
       },
       {
         title: "Bag & Cap Club",
         text: "The Bag & Cap Club is where a look is finished, imagined as the moment each person completes their expression with bags, caps and accessories.",
         textKo: "백 앤 캡 클럽은 스타일을 마무리하는 영역으로, 가방과 모자 등 소품을 통해 각자의 표현을 정리하는 순간을 상상했습니다.",
-        photos: ["08.jpg", "09.jpg"],
+        photos: ["08.jpg", "09.jpg", "09a.webp"],
       },
       {
         title: "Counter & Customer Flow",
         text: "The counter at the back of the store is the last point in the flow of choices. Screens set along the light wood line are arranged like a bedroom wall where favorite pictures and photos are changed over time. It is where a taste completed with clothes and accessories carries into everyday life.",
         textKo: "매장 안쪽으로 이어지는 카운터는 선택의 흐름을 정리하는 마지막 지점입니다. 밝은 우드 톤의 연장선 위에 배치된 스크린들은, 좋아하는 그림이나 사진을 시기별로 걸어두는 방의 벽처럼 구성됩니다. 옷과 액세서리로 완성된 취향이 일상의 감도로 이어지는 순간입니다.",
-        photos: ["10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg"],
+        photos: ["10.jpg", "11.jpg", "12.jpg", "12a.webp", "12b.webp", "12c.webp", "13.jpg", "14.jpg"],
       },
     ],
   },
@@ -255,27 +255,27 @@ const entries: ProjectEntry[] = [
     },
     sections: [
       {
-        photos: ["02.jpg", "03.jpg", "04.jpg", "05.jpg"],
+        photos: ["02.jpg", "02a.webp", "03.jpg", "04.jpg", "05.jpg"],
       },
       {
         title: "1F First Impression",
         text: "The first floor is seen straight from the street and shapes the first impression of the brand. Facing the street, it centers on activewear with clear forms and silhouettes rather than underwear, so first-time visitors can step in easily and grasp the products and mood at a glance. System furniture built on wooden columns combines display, lighting and mirrors in one structure to create a natural flow of movement and sight, while Cheongyeon details placed throughout come together in space and rhythm, letting the products calmly take center stage.",
         textKo: "1층은 외부에서 바로 인지되는 공간으로, 브랜드에 대한 첫인상을 형성하는 층입니다. 거리와 맞닿은 특성을 고려해 속옷보다는 형태와 실루엣이 비교적 분명한 액티브웨어를 중심으로 구성했으며, 처음 방문한 고객도 부담 없이 공간에 진입해 제품과 브랜드의 무드를 직관적으로 이해할 수 있도록 했습니다. 목재 기둥을 기반으로 한 시스템 가구는 진열·조명·거울의 기능을 하나의 구조 안에 통합해 자연스러운 동선과 시선의 흐름을 만들고, 공간 전반에 배치된 ‘청연’의 디테일은 여백과 리듬 속에서 결합되어, 제품이 차분하게 중심이 되는 1층의 풍경을 완성합니다.",
-        photos: ["06.jpg", "07.jpg"],
+        photos: ["06.jpg", "06a.webp", "07.jpg"],
       },
       {
         title: "Column-Based Hanger System",
-        photos: ["08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg"],
+        photos: ["08.jpg", "08a.webp", "09.jpg", "10.jpg", "10a.webp", "11.jpg", "12.jpg", "13.jpg", "13a.webp", "14.jpg", "15.jpg"],
       },
       {
         title: "Stair Structure",
         text: "More than a vertical route, the stair is planned as one mass continuous with the counter and acts as the central axis of the store. Its form and proportions were tuned so that stair and counter read as a single continuous volume rather than separate elements, drawing sight lines and movement naturally to the center of the space.",
         textKo: "이 계단은 단순한 수직 동선이 아닌, 카운터와 하나의 덩어리로 이어진 구조로 계획되어 공간의 중심축과 같은 역할을 합니다. 계단과 카운터가 분리된 요소로 인식되지 않도록 형태와 비례를 조율해, 매장 내부에서 하나의 연속된 매스로 인지되도록 설계했습니다. 이를 통해 시선과 동선이 자연스럽게 공간의 중심으로 모이도록 유도합니다.",
-        photos: ["16.jpg", "17.jpg", "18.jpg", "19.jpg", "21.jpg", "22.jpg", "23.jpg", "24.jpg", "25.jpg"],
+        photos: ["16.jpg", "17.jpg", "17a.webp", "18.jpg", "18a.webp", "19.jpg", "21.jpg", "21a.webp", "22.jpg", "23.jpg", "24.jpg", "25.jpg"],
       },
       {
         title: "Fitting Room Station",
-        photos: ["26.jpg", "27.jpg", "28.jpg", "29.jpg"],
+        photos: ["26.jpg", "26a.webp", "27.jpg", "28.jpg", "29.jpg"],
       },
     ],
   },
@@ -310,15 +310,15 @@ const entries: ProjectEntry[] = [
     },
     sections: [
       {
-        photos: ["02.jpg"],
+        photos: ["02.jpg", "02a.webp"],
       },
       {
         title: "Entrance News Media Wall",
-        photos: ["03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg"],
+        photos: ["03.jpg", "04.jpg", "05.jpg", "05a.webp", "06.jpg", "07.jpg", "08.jpg"],
       },
       {
         title: "Illuminated Bra Wall",
-        photos: ["09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg", "16.jpg", "17.jpg", "18.jpg", "19.jpg"],
+        photos: ["09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg", "16.jpg", "17.jpg", "17a.webp", "18.jpg", "19.jpg"],
       },
     ],
   },
