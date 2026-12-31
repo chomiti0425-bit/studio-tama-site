@@ -271,7 +271,7 @@ const entries: ProjectEntry[] = [
         title: "Stair Structure",
         text: "More than a vertical route, the stair is planned as one mass continuous with the counter and acts as the central axis of the store. Its form and proportions were tuned so that stair and counter read as a single continuous volume rather than separate elements, drawing sight lines and movement naturally to the center of the space.",
         textKo: "이 계단은 단순한 수직 동선이 아닌, 카운터와 하나의 덩어리로 이어진 구조로 계획되어 공간의 중심축과 같은 역할을 합니다. 계단과 카운터가 분리된 요소로 인식되지 않도록 형태와 비례를 조율해, 매장 내부에서 하나의 연속된 매스로 인지되도록 설계했습니다. 이를 통해 시선과 동선이 자연스럽게 공간의 중심으로 모이도록 유도합니다.",
-        photos: ["16.jpg", "17.jpg", "18.jpg", "19.jpg", "20.jpg", "21.jpg", "22.jpg", "23.jpg", "24.jpg", "25.jpg"],
+        photos: ["16.jpg", "17.jpg", "18.jpg", "19.jpg", "21.jpg", "22.jpg", "23.jpg", "24.jpg", "25.jpg"],
       },
       {
         title: "Fitting Room Station",
@@ -419,7 +419,7 @@ function photo(slug: string, file: string): ProjectImage {
     );
   }
   return {
-    src: asset(`/images/projects/${slug}/${file}`),
+    src: asset(`/images/projects/${slug}/${size[2] ?? file}`),
     width: size[0],
     height: size[1],
   };

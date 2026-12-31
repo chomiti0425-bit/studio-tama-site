@@ -3,7 +3,7 @@
 // npm run dev, npm run build를 할 때 자동으로 먼저 실행돼요. (package.json의 predev, prebuild)
 // 직접 실행: npm run images
 
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -65,19 +65,22 @@ for (const folder of folders) {
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   result[folder] = {};
   for (const file of files) {
-    const size = imageSize(readFileSync(join(photosDir, folder, file)));
+    // 기존 JPG 이름을 프로젝트 순서의 기준으로 유지하고, 고화질 사본이 있으면 우선 사용합니다.
+    const hd = "hd/" + file.replace(/\.[^.]+$/, ".webp");
+    const source = existsSync(join(photosDir, folder, hd)) ? hd : file;
+    const size = imageSize(readFileSync(join(photosDir, folder, source)));
     if (!size) {
       console.warn(`[images] 크기를 읽지 못했어요: ${folder}/${file}`);
       continue;
     }
-    result[folder][file] = size;
+    result[folder][file] = source === file ? size : [...size, source];
   }
 }
 
 const body = Object.entries(result)
   .map(([folder, files]) => {
     const lines = Object.entries(files)
-      .map(([file, [w, h]]) => `    "${file}": [${w}, ${h}],`)
+      .map(([file, info]) => `    "${file}": ${JSON.stringify(info)},`)
       .join("\n");
     return `  "${folder}": {\n${lines}\n  },`;
   })
@@ -88,7 +91,7 @@ writeFileSync(
   `// 자동으로 만들어지는 파일이에요. 직접 고치지 마세요. (scripts/images.mjs)
 // 프로젝트 폴더별 사진 목록과 크기 [가로, 세로]
 
-export const photoSizes: Record<string, Record<string, [number, number]>> = {
+export const photoSizes: Record<string, Record<string, [number, number, string?]>> = {
 ${body}
 };
 `,
