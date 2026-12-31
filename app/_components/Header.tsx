@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { site } from "@/data/site";
-import { setLang, useLang } from "./langStore";
 import Logo from "./Logo";
 
 // 상단 메뉴예요. 지금 보고 있는 메뉴는 괄호로 감싸져요. 예) (Projects)
@@ -49,8 +48,6 @@ export default function Header() {
               );
             })}
           </nav>
-
-          <LangToggle />
 
           <button
             type="button"
@@ -108,27 +105,5 @@ function Paren({ show, children }: { show: boolean; children: string }) {
     >
       {children}
     </span>
-  );
-}
-
-// EN | KR 버튼: 누르면 사이트 글이 그 언어로 바뀌고, 다음에 와도 기억해요.
-function LangToggle() {
-  const lang = useLang();
-  return (
-    <div className="flex items-center gap-1.5 text-[15px] md:text-[17px]">
-      {(["en", "ko"] as const).map((code, i) => (
-        <span key={code} className="flex items-center gap-1.5">
-          {i > 0 && <span className="text-line">|</span>}
-          <button
-            type="button"
-            onClick={() => setLang(code)}
-            aria-pressed={lang === code}
-            className={lang === code ? "text-ink" : "text-mute hover:text-ink"}
-          >
-            {code === "en" ? "EN" : "KR"}
-          </button>
-        </span>
-      ))}
-    </div>
   );
 }

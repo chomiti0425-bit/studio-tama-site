@@ -1,7 +1,6 @@
 "use client";
 
 import { site } from "@/data/site";
-import { useLang } from "./langStore";
 
 // 문의 폼이에요.
 // 지금은 Submit을 누르면 입력한 내용이 채워진 메일 앱이 열려요.
@@ -32,7 +31,6 @@ const fields = [
 ] as const;
 
 export default function ContactForm() {
-  const lang = useLang();
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -82,24 +80,20 @@ export default function ContactForm() {
           name="message"
           required
           rows={6}
-          placeholder={
-            lang === "ko"
-              ? "공간 유형, 위치·면적, 희망 일정, 예산 범위 등을 적어주세요."
-              : "Type of space, location and size, schedule, budget range, etc."
-          }
+          placeholder="Type of space, location and size, schedule, budget range, etc."
           className={`${box} resize-y leading-7`}
         />
       </label>
 
       <div className="flex items-center justify-between gap-4 sm:col-span-2">
         <span className="text-[13px] text-mute">
-          {lang === "ko" ? "* 필수 항목" : "* Required"}
+          * Required
         </span>
         <button
           type="submit"
           className="bg-ink px-8 py-3.5 text-[15px] text-paper transition-opacity hover:opacity-80"
         >
-          {lang === "ko" ? "보내기" : "Send"}
+          Send
         </button>
       </div>
     </form>

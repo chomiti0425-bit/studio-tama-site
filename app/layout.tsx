@@ -14,19 +14,13 @@ export const metadata: Metadata = {
     "Studio TAMA is a Seoul-based interior and spatial branding studio that reveals ideas through bold visuals and the language of space.",
 };
 
-// 화면이 그려지기 전에, 지난번에 고른 언어(EN | KR)를 적용해요. 처음 오면 영문이에요.
-const langScript = `(function(){try{if(localStorage.getItem("tama-lang")==="ko"){var d=document.documentElement;d.dataset.lang="ko";d.lang="ko"}}catch(e){}})();`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: langScript }} />
-      </head>
+    <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-paper pt-16 font-sans md:pt-20 text-ink">
         <Header />
         {children}

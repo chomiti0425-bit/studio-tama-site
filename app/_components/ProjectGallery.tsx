@@ -7,9 +7,6 @@ export default function ProjectGallery() {
   return (
     <main className="project-archive flex-1">
       <h1 className="sr-only">Studio TAMA — Projects</h1>
-      <nav aria-label="Project view" className="flex items-center justify-end text-sm font-normal">
-        <Link href="/projects?view=index" className="py-2 text-neutral-600 hover:text-ink">Index</Link>
-      </nav>
       <div className="home-gallery">
         {projects.map((project, index) => (
           <ViewTransition
@@ -38,7 +35,7 @@ export default function ProjectGallery() {
           margin-inline: auto;
           padding-inline: clamp(20px, 4vw, 80px);
         }
-        .project-archive > nav { height: clamp(40px, 6vw, 116px); }
+        .project-archive { padding-top: clamp(40px, 6vw, 116px); }
         .home-gallery {
           display: grid;
           grid-template-columns: minmax(0, 1fr);
