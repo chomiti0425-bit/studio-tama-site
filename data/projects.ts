@@ -372,6 +372,17 @@ const entries: ProjectEntry[] = [
     },
   },
   {
+    slug: "oompook",
+    name: "OOMPOOK",
+    place: "Chungmu-ro",
+    client: "OOMPOOK",
+    category: "F&B",
+    type: "Dining & Bar",
+    location: "Jung-gu, Seoul",
+    date: "2024.11",
+    area: "61㎡",
+  },
+  {
     slug: "andersson-bell-hyundai-pangyo",
     name: "ADSB ANDERSSON BELL",
     place: "Hyundai Pangyo",
