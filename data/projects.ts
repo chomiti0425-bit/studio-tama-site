@@ -65,6 +65,15 @@ export type Project = Info & {
 const entries: ProjectEntry[] = [
 
   {
+    slug: "nocontent",
+    name: "NOCONTENT",
+    place: "Showroom",
+    client: "NOCONTENT",
+    category: "Retail",
+    type: "Showroom",
+    date: "2026.12",
+  },
+  {
     slug: "musinsa-songdo",
     name: "MUSINSA STORE",
     place: "Songdo Triple Street",
