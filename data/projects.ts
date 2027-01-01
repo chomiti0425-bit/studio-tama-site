@@ -408,6 +408,24 @@ const entries: ProjectEntry[] = [
     date: "2024.05",
     area: "95㎡",
   },
+  {
+    slug: "ho-oh",
+    name: "HO OH",
+    place: "Sake Bar",
+    client: "HO OH",
+    category: "F&B",
+    type: "Sake Bar",
+    date: "2024",
+  },
+  {
+    slug: "ddeuso",
+    name: "DDEUSO",
+    place: "Dining",
+    client: "DDEUSO",
+    category: "F&B",
+    type: "Dining",
+    date: "2024",
+  },
 ];
 
 // 사진 파일 이름 → 주소와 크기. 폴더에 없는 이름을 적으면 바로 알려줘요.
