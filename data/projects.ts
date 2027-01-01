@@ -74,6 +74,17 @@ const entries: ProjectEntry[] = [
     date: "2026.12",
   },
   {
+    slug: "three-to-eighty",
+    name: "THREE TO EIGHTY",
+    place: "The Hyundai Seoul",
+    client: "THREE TO EIGHTY",
+    category: "Retail",
+    type: "Pop-up Store",
+    location: "Yeongdeungpo-gu, Seoul",
+    date: "2026.12",
+    area: "33㎡",
+  },
+  {
     slug: "nike-acg",
     name: "NIKE ACG",
     place: "MUSINSA STORE",
