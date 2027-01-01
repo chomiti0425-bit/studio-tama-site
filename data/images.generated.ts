@@ -251,6 +251,18 @@ export const photoSizes: Record<string, Record<string, [number, number, string?]
     "19a.webp": [3000,2000],
     "20.jpg": [2250,3000,"hd/20.webp"],
   },
+  "nike-acg": {
+    "01.webp": [2172,2896],
+    "02.webp": [2172,2896],
+    "03.webp": [2172,2896],
+    "04.webp": [2172,2896],
+    "05.webp": [2172,2896],
+    "06.webp": [2172,2896],
+    "07.webp": [2172,2896],
+    "08.webp": [2172,2896],
+    "09.webp": [2172,2896],
+    "10.webp": [2172,2896],
+  },
   "nocontent": {
     "01.webp": [2250,3000],
     "02.webp": [3000,2000],

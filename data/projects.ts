@@ -74,6 +74,16 @@ const entries: ProjectEntry[] = [
     date: "2026.12",
   },
   {
+    slug: "nike-acg",
+    name: "NIKE ACG",
+    place: "MUSINSA STORE",
+    client: "",
+    category: "Retail",
+    type: "Shop-in-Shop",
+    date: "2026.11",
+    area: "39㎡",
+  },
+  {
     slug: "musinsa-songdo",
     name: "MUSINSA STORE",
     place: "Songdo Triple Street",
