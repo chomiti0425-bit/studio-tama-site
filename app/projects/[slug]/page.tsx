@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, getProjectGallery, projects } from "@/data/projects";
-import { pressFor } from "@/data/press";
 import ProjectSections from "../../_components/ProjectSections";
-import Lang from "../../_components/Lang";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -36,7 +34,6 @@ export default async function ProjectPage({ params }: Props) {
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const alt = project.displayName;
-  const press = pressFor(project.slug);
 
   const details = [
     { label: "Client", value: project.client },
@@ -44,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
     { label: "Location", value: project.location },
     { label: "Date", value: project.date },
     { label: "Floor Area", value: project.area },
-    { label: "Photo", value: project.photo },
+    { label: "Photo", value: project.photo || "—" },
   ].filter((detail) => detail.value);
 
   const gallery = [{ images: getProjectGallery(project) }];
@@ -62,61 +59,6 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             ))}
           </dl>
-          {(project.concept || project.sections.some(s => s.title || s.text) || press.length > 0) && (
-            <details className="group mt-4">
-              <summary className="flex w-fit cursor-pointer items-center gap-2 py-2">
-                More info
-                <span aria-hidden className="group-open:hidden">+</span>
-                <span aria-hidden className="hidden group-open:inline">−</span>
-              </summary>
-              <div className="max-w-prose space-y-8 text-[15px] leading-relaxed">
-                {project.concept && (
-                  <div className="max-w-prose">
-                    {project.concept.title && (
-                      <h2 className="font-semibold">
-                        <Lang
-                          en={project.concept.title}
-                          ko={project.concept.ko?.title}
-                        />
-                      </h2>
-                    )}
-                    {project.concept.lead && (
-                      <p className="mt-3 text-[15px] leading-[1.75]">
-                        <Lang
-                          en={project.concept.lead}
-                          ko={project.concept.ko?.lead}
-                        />
-                      </p>
-                    )}
-                    <Lang
-                      as="div"
-                      className="mt-5 space-y-4 text-[15px] leading-[1.85] text-ink/75"
-                      en={project.concept.body.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                      ko={project.concept.ko?.body?.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                    />
-                  </div>
-                )}
-                {project.sections.map((section, i) => (section.title || section.text) && (
-                  <section key={i}>
-                    <h2 className="mb-2 font-medium">{section.title}</h2>
-                    <Lang as="p" en={section.text} ko={section.textKo} />
-                  </section>
-                ))}
-                {press.length > 0 && (
-                  <section>
-                    <h2 className="mb-2 font-medium">Press</h2>
-                    {press.map((item, i) => (
-                      <p key={i}>{[item.publication, item.kind, item.issue, item.note].filter(Boolean).join(", ")}</p>
-                    ))}
-                  </section>
-                )}
-              </div>
-            </details>
-          )}
         </aside>
         <ProjectSections sections={gallery} alt={alt} slug={slug} />
       </div>
@@ -144,7 +86,6 @@ export default async function ProjectPage({ params }: Props) {
         .project-spread { display: grid; gap: 28px; align-items: start; }
         .project-photos { display: grid; gap: clamp(8px, .8vw, 16px); min-width: 0; }
         .project-notes { min-width: 0; overflow-wrap: anywhere; }
-        .project-notes details[open] summary { margin-bottom: 16px; }
         @media (min-width: 900px) {
           .project-spread {
             grid-template-columns: 54% 1fr;
@@ -158,11 +99,6 @@ export default async function ProjectPage({ params }: Props) {
             margin-top: clamp(12px, 2vw, 40px);
             max-width: 32rem;
             font-size: 15px;
-          }
-          .project-notes:has(details[open]) {
-            max-height: calc(100dvh - 144px);
-            overflow-y: auto;
-            padding-right: 12px;
           }
         }
         @media (max-width: 899px) {
