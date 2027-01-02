@@ -468,6 +468,7 @@ const entries: ProjectEntry[] = [
     category: "F&B",
     type: "Dining",
     date: "2024",
+    cover: "05.webp",
   },
   {
     slug: "oompook",
