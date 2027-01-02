@@ -105,6 +105,7 @@ const entries: ProjectEntry[] = [
     location: "Singwang-ro, Jeju",
     date: "2026",
     area: "260㎡",
+    cover: "03b.webp",
     photo: "@keemdg",
     concept: {
       body: [
