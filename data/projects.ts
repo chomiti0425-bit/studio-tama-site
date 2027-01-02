@@ -89,6 +89,7 @@ const entries: ProjectEntry[] = [
     location: "Yeongdeungpo-gu, Seoul",
     date: "2026.12",
     area: "33㎡",
+    photo: "studio tama",
     cover: "15.webp",
   },
   {
@@ -100,6 +101,7 @@ const entries: ProjectEntry[] = [
     type: "Shop-in-Shop",
     date: "2026.11",
     area: "39㎡",
+    photo: "studio tama",
   },
   {
     slug: "hay-busan",
@@ -231,6 +233,7 @@ const entries: ProjectEntry[] = [
     location: "Gwangjin-gu, Seoul",
     date: "2025",
     area: "50㎡",
+    photo: "studio tama",
     concept: {
       body: [
         "A dining space where solid wood furniture and light from large windows create a relaxed atmosphere. An open kitchen and bar seating bring the room to life.",
@@ -372,6 +375,7 @@ const entries: ProjectEntry[] = [
     location: "Seocho-gu, Seoul",
     date: "2025.09",
     area: "82㎡",
+    photo: "studio tama",
   },
   {
     slug: "verish-starfield",
@@ -525,6 +529,7 @@ const entries: ProjectEntry[] = [
     location: "Jung-gu, Seoul",
     date: "2024.11",
     area: "61㎡",
+    photo: "studio tama",
     cover: "04-retouched.webp",
   },
 ];
