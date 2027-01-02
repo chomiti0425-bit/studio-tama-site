@@ -140,6 +140,7 @@ const entries: ProjectEntry[] = [
     location: "Yeongdeungpo-gu, Seoul",
     date: "2026.06",
     area: "39㎡",
+    cover: "03a.webp",
   },
   {
     slug: "loe-bakeshop",
