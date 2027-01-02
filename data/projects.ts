@@ -605,12 +605,23 @@ export function allImages(project: Project) {
   return [project.cover, ...project.sections.flatMap((section) => section.images)];
 }
 
+// 중복 촬영본은 원본 파일을 보존하되 상세 페이지에서만 제외해요.
+const galleryExclusions: Record<string, string[]> = {
+  "three-to-eighty": [
+    "zz-add-001.webp", // Same scene as 10.webp
+    "zz-add-002.webp", // Alternate crop of cover 15.webp
+    "zz-add-003.webp", // Alternate crop of 16.webp
+    "zz-add-004.webp", // Alternate crop of 13.webp
+  ],
+};
+
 // 상세 페이지 사진은 목록의 대표 사진과 별도로 편집해요.
 // 새 촬영본이 추가되면 지정 순서 뒤에 표시되므로 사진이 누락되지 않아요.
 export function getProjectGallery(project: Project): ProjectImage[] {
   const order = galleryOrder[project.slug];
   if (!order) return allImages(project);
-  const files = Object.keys(photoSizes[project.slug] ?? {});
+  const excluded = new Set(galleryExclusions[project.slug] ?? []);
+  const files = Object.keys(photoSizes[project.slug] ?? {}).filter((file) => !excluded.has(file));
   const available = new Set(files);
   const curated = [...new Set(order.filter((file) => available.has(file)))];
   const seen = new Set(curated);
