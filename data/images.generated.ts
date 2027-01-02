@@ -97,7 +97,7 @@ export const photoSizes: Record<string, Record<string, [number, number, string?]
     "17.webp": [2000,3000],
   },
   "komu": {
-    "01.jpg": [1808,3000,"hd/01.webp"],
+    "01.jpg": [974,1615,"hd/01.webp"],
     "02.jpg": [3000,2000,"hd/02.webp"],
     "03.webp": [2000,3000],
     "04.webp": [2000,3000],
