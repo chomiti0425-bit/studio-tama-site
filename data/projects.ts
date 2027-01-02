@@ -84,6 +84,7 @@ const entries: ProjectEntry[] = [
     location: "Yeongdeungpo-gu, Seoul",
     date: "2026.12",
     area: "33㎡",
+    cover: "15.webp",
   },
   {
     slug: "nike-acg",
