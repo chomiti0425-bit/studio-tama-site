@@ -76,7 +76,7 @@ const entries: ProjectEntry[] = [
     location: "Jongno-gu, Seoul",
     date: "2026.12",
     area: "108㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     cover: "06.webp",
   },
   {
@@ -113,7 +113,7 @@ const entries: ProjectEntry[] = [
     location: "Busan, Korea",
     date: "2026",
     area: "82㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     cover: "020.jpg",
   },
   {
@@ -127,7 +127,7 @@ const entries: ProjectEntry[] = [
     date: "2026",
     area: "260㎡",
     cover: "03b.webp",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     concept: {
       body: [
         "A select shop in Jeju for Long Distance Club, capturing the energy of running brands with stainless steel, wood and vivid blue accents. Curved fixtures guide the flow through the store.",
@@ -150,7 +150,7 @@ const entries: ProjectEntry[] = [
     location: "Yeonsu-gu, Incheon",
     date: "2026.07",
     area: "1,122㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     cover: "19.jpg",
   },
   {
@@ -164,7 +164,7 @@ const entries: ProjectEntry[] = [
     location: "Yeongdeungpo-gu, Seoul",
     date: "2026.06",
     area: "39㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     cover: "03a.webp",
   },
   {
@@ -177,7 +177,7 @@ const entries: ProjectEntry[] = [
     location: "Seocho-gu, Seoul",
     date: "2026.05",
     area: "38㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
   },
   {
     slug: "musinsa-ak-suwon",
@@ -190,7 +190,7 @@ const entries: ProjectEntry[] = [
     location: "Paldal-gu, Suwon",
     date: "2026.04",
     area: "945㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
   },
   {
     slug: "musinsa-mnfs",
@@ -203,7 +203,7 @@ const entries: ProjectEntry[] = [
     location: "Seongdong-gu, Seoul",
     date: "2026.04",
     area: "330㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     concept: {
       title: "NEXT IN BRAND : UNBOXED",
       lead: "Unfolding the possibilities of new brands yet to be opened.",
@@ -255,7 +255,7 @@ const entries: ProjectEntry[] = [
     location: "Gangnam-gu, Seoul",
     date: "2025.12",
     area: "140㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
   },
   {
     slug: "musinsa-girls",
@@ -267,7 +267,7 @@ const entries: ProjectEntry[] = [
     location: "Yeongdeungpo-gu, Seoul",
     date: "2025.12",
     area: "330㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     concept: {
       title: "Time to Discover Your Taste",
       body: [
@@ -319,7 +319,7 @@ const entries: ProjectEntry[] = [
     location: "Jongno-gu, Seoul",
     date: "2025.08",
     area: "220㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     concept: {
       title: "Cheongyeon (Blue Smoke)",
       lead: "Cheongyeon means a bluish smoke that spreads quietly. It never asserts itself, yet it slowly seeps in and leaves a subtle texture across the whole space.",
@@ -388,7 +388,7 @@ const entries: ProjectEntry[] = [
     location: "Hanam-si, Gyeonggi-do",
     date: "2025.06",
     area: "125㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     cover: "15.jpg",
     concept: {
       title: "Vreak Free",
@@ -433,7 +433,7 @@ const entries: ProjectEntry[] = [
     location: "Seongnam-si, Gyeonggi-do",
     date: "2024.08",
     area: "110㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     concept: {
       title: "Variations on Minimalism",
       body: [
@@ -462,7 +462,7 @@ const entries: ProjectEntry[] = [
     location: "Yeongdeungpo-gu, Seoul",
     date: "2024.05",
     area: "84㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     concept: {
       title: "Modern Grotesque",
       body: [
@@ -490,7 +490,7 @@ const entries: ProjectEntry[] = [
     location: "Jung-gu, Seoul",
     date: "2024",
     area: "23㎡",
-    photo: "@keemdg, @_jeongjinsoo",
+    photo: "kimdonggyu, @_jeongjinsoo",
     cover: "04.webp",
   },
   {
@@ -503,7 +503,7 @@ const entries: ProjectEntry[] = [
     location: "Mapo-gu, Seoul",
     date: "2024.05",
     area: "95㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     cover: "06.jpg",
   },
   {
@@ -516,7 +516,7 @@ const entries: ProjectEntry[] = [
     location: "Jung-gu, Seoul",
     date: "2024",
     area: "69㎡",
-    photo: "@keemdg",
+    photo: "kimdonggyu",
     cover: "05.webp",
   },
   {
