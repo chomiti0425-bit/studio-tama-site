@@ -513,9 +513,13 @@ function build({ cover, sections, titleSuffix, ...info }: ProjectEntry): Project
   if (!coverFile) {
     throw new Error(`사진 폴더가 비어 있어요: public/images/projects/${info.slug}/`);
   }
-  const groups = sections ?? [
-    { photos: files.filter((file) => file !== coverFile) },
-  ];
+  // Keep the studio's existing cover and editorial groups, and append newly added photos.
+  const ungrouped = sections
+    ? files.filter((file) => file !== coverFile && !sections.some((group) => group.photos.includes(file)))
+    : [];
+  const groups = sections
+    ? [...sections, ...(ungrouped.length ? [{ photos: ungrouped }] : [])]
+    : [{ photos: files.filter((file) => file !== coverFile) }];
   return {
     ...info,
     displayName: titleSuffix ? `${info.name} ${titleSuffix}` : info.name,
