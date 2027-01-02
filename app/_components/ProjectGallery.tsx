@@ -3,6 +3,14 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { projects } from "@/data/projects";
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function formatProjectDate(date: string) {
+  const [year, month] = date.split(".");
+  const label = MONTHS[Number(month) - 1];
+  return label ? `${label}, ${year}` : year;
+}
+
 export default function ProjectGallery() {
   return (
     <main className="project-archive flex-1">
@@ -10,6 +18,9 @@ export default function ProjectGallery() {
       <div className="home-gallery">
         {projects.map((project, index) => (
           <Link key={project.slug} href={`/projects/${project.slug}`}>
+            <span className="gallery-caption">
+              {project.displayName}<span className="gallery-date">, {formatProjectDate(project.date)}</span>
+            </span>
             <ViewTransition name={`project-${project.slug}`} share="project-morph">
               <span className="gallery-photo">
                 <Image
@@ -22,7 +33,6 @@ export default function ProjectGallery() {
                 />
               </span>
             </ViewTransition>
-            <span className="gallery-caption">{project.displayName}</span>
           </Link>
         ))}
       </div>
@@ -42,25 +52,30 @@ export default function ProjectGallery() {
           padding-bottom: clamp(72px, 8vw, 144px);
         }
         .home-gallery > a {
-          display: block;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
           min-width: 0;
           outline-offset: 5px;
         }
         .gallery-photo {
           display: block;
           position: relative;
+          flex: none;
+          width: 100%;
           aspect-ratio: 3 / 4;
           background: var(--tint);
         }
         .gallery-caption {
           display: block;
-          margin-top: clamp(10px, 0.8vw, 15px);
+          margin-bottom: clamp(10px, 0.8vw, 15px);
           font-size: clamp(14px, 1.05vw, 16px);
           font-weight: 500;
           line-height: 1.4;
           letter-spacing: -0.01em;
           overflow-wrap: anywhere;
         }
+        .gallery-date { color: var(--mute); }
         @media (min-width: 640px) {
           .home-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
