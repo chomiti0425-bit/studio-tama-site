@@ -42,7 +42,7 @@ public/images/projects/new-project/
 
 ### 2. `data/projects.ts`에 항목 추가하기
 
-`const entries = [` 아래에 아무 위치에나 추가하면 돼요. 날짜순으로 자동 정렬돼요.
+`const entries: ProjectEntry[] = [` 아래에 최신 프로젝트부터 직접 순서대로 배치해요. 새 프로젝트가 가장 최신이라면 목록 맨 위에 추가하세요. `date`는 상세 페이지에 표시할 날짜이며, 목록 순서는 `entries`의 순서를 그대로 따릅니다.
 
 가장 간단한 모양 (사진은 폴더 순서대로 모두 보여요):
 

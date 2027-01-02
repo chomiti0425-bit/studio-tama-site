@@ -3,7 +3,8 @@
 //
 // - slug: 주소이자 사진 폴더 이름이에요. 예) slug: "verish-anguk"
 //         → 주소 /projects/verish-anguk, 사진 public/images/projects/verish-anguk/
-// - date: "2025.08"처럼 적으면 최신순으로 자동 정렬돼요. 월을 모르면 "2025"만 적어도 돼요.
+// - 목록 순서: 아래 entries에 최신 프로젝트부터 순서대로 적어요.
+// - date: 상세 페이지에 표시할 날짜예요. 월을 모르면 "2025"만 적어도 돼요.
 // - 사진: 폴더에 넣기만 하면 돼요. 크기는 자동으로 읽어요. (scripts/images.mjs)
 //   · cover를 적지 않으면 폴더의 첫 사진(이름순)이 대표 사진이 돼요.
 //   · sections를 적지 않으면 나머지 사진이 모두 한 묶음으로 보여요.
@@ -63,14 +64,14 @@ export type Project = Info & {
 };
 
 const entries: ProjectEntry[] = [
-
   {
     slug: "nocontent",
     name: "NOCONTENT",
-    place: "Showroom",
+    place: "Flagship Store",
+    titleSuffix: "Flagship Store",
     client: "NOCONTENT",
     category: "Retail",
-    type: "Showroom",
+    type: "Flagship Store",
     date: "2026.12",
   },
   {
@@ -93,6 +94,28 @@ const entries: ProjectEntry[] = [
     type: "Shop-in-Shop",
     date: "2026.11",
     area: "39㎡",
+  },
+  {
+    slug: "long-distance-club",
+    name: "LONG DISTANCE CLUB",
+    place: "Jeju",
+    client: "LONG DISTANCE CLUB",
+    category: "Retail",
+    type: "Multi-Brand Select Shop",
+    location: "Singwang-ro, Jeju",
+    date: "2026",
+    area: "260㎡",
+    photo: "@keemdg",
+    concept: {
+      body: [
+        "A select shop in Jeju for Long Distance Club, capturing the energy of running brands with stainless steel, wood and vivid blue accents. Curved fixtures guide the flow through the store.",
+      ],
+      ko: {
+        body: [
+          "스테인리스와 우드, 선명한 블루 포인트로 러닝 브랜드의 에너지를 담아낸 롱디스턴스클럽 제주 셀렉트숍. 곡선형 집기가 매장 안의 흐름을 자연스럽게 이끕니다.",
+        ],
+      },
+    },
   },
   {
     slug: "musinsa-songdo",
@@ -172,26 +195,34 @@ const entries: ProjectEntry[] = [
     },
   },
   {
-    slug: "long-distance-club",
-    name: "LONG DISTANCE CLUB",
-    place: "Jeju",
-    client: "LONG DISTANCE CLUB",
-    category: "Retail",
-    type: "Multi-Brand Select Shop",
-    location: "Singwang-ro, Jeju",
-    date: "2026",
-    area: "260㎡",
-    photo: "@keemdg",
+    slug: "komu",
+    name: "KOMU",
+    place: "Restaurant",
+    client: "KOMU",
+    category: "F&B",
+    type: "Restaurant",
+    date: "2025",
     concept: {
       body: [
-        "A select shop in Jeju for Long Distance Club, capturing the energy of running brands with stainless steel, wood and vivid blue accents. Curved fixtures guide the flow through the store.",
+        "A dining space where solid wood furniture and light from large windows create a relaxed atmosphere. An open kitchen and bar seating bring the room to life.",
       ],
       ko: {
         body: [
-          "스테인리스와 우드, 선명한 블루 포인트로 러닝 브랜드의 에너지를 담아낸 롱디스턴스클럽 제주 셀렉트숍. 곡선형 집기가 매장 안의 흐름을 자연스럽게 이끕니다.",
+          "원목 가구와 큰 창으로 들어오는 빛이 편안한 분위기를 만드는 다이닝 공간. 오픈 키친과 바 좌석으로 공간에 생기를 더했습니다.",
         ],
       },
     },
+  },
+  {
+    slug: "pp-bakery",
+    name: "P.P. BAKERY",
+    place: "Gangnam",
+    client: "P.P. BAKERY",
+    category: "F&B",
+    type: "Bakery Cafe",
+    location: "Gangnam-gu, Seoul",
+    date: "2025.12",
+    area: "140㎡",
   },
   {
     slug: "musinsa-girls",
@@ -242,29 +273,6 @@ const entries: ProjectEntry[] = [
         photos: ["10.jpg", "11.jpg", "12.jpg", "12a.webp", "12b.webp", "12c.webp", "13.jpg", "14.jpg"],
       },
     ],
-  },
-  {
-    slug: "pp-bakery",
-    name: "P.P. BAKERY",
-    place: "Gangnam",
-    client: "P.P. BAKERY",
-    category: "F&B",
-    type: "Bakery Cafe",
-    location: "Gangnam-gu, Seoul",
-    date: "2025.12",
-    area: "140㎡",
-  },
-  {
-    slug: "verish-shinsegae-gangnam",
-    name: "VERISH",
-    place: "Shinsegae Gangnam",
-    titleSuffix: "Shinsegae Gangnam",
-    client: "VERISH",
-    category: "Retail",
-    type: "Pop-up Retail",
-    location: "Seocho-gu, Seoul",
-    date: "2025.09",
-    area: "82㎡",
   },
   {
     slug: "verish-anguk",
@@ -322,6 +330,18 @@ const entries: ProjectEntry[] = [
     ],
   },
   {
+    slug: "verish-shinsegae-gangnam",
+    name: "VERISH",
+    place: "Shinsegae Gangnam Pop-up",
+    titleSuffix: "Shinsegae Gangnam Pop-up",
+    client: "VERISH",
+    category: "Retail",
+    type: "Pop-up Retail",
+    location: "Seocho-gu, Seoul",
+    date: "2025.09",
+    area: "82㎡",
+  },
+  {
     slug: "verish-starfield",
     name: "VERISH",
     place: "Starfield Pop-up",
@@ -363,36 +383,6 @@ const entries: ProjectEntry[] = [
         photos: ["09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg", "16.jpg", "17.jpg", "17a.webp", "18.jpg", "19.jpg"],
       },
     ],
-  },
-  {
-    slug: "komu",
-    name: "KOMU",
-    place: "Restaurant",
-    client: "KOMU",
-    category: "F&B",
-    type: "Restaurant",
-    date: "2025",
-    concept: {
-      body: [
-        "A dining space where solid wood furniture and light from large windows create a relaxed atmosphere. An open kitchen and bar seating bring the room to life.",
-      ],
-      ko: {
-        body: [
-          "원목 가구와 큰 창으로 들어오는 빛이 편안한 분위기를 만드는 다이닝 공간. 오픈 키친과 바 좌석으로 공간에 생기를 더했습니다.",
-        ],
-      },
-    },
-  },
-  {
-    slug: "oompook",
-    name: "OOMPOOK",
-    place: "Chungmu-ro",
-    client: "OOMPOOK",
-    category: "F&B",
-    type: "Dining & Bar",
-    location: "Jung-gu, Seoul",
-    date: "2024.11",
-    area: "61㎡",
   },
   {
     slug: "andersson-bell-hyundai-pangyo",
@@ -451,6 +441,15 @@ const entries: ProjectEntry[] = [
     },
   },
   {
+    slug: "ho-oh",
+    name: "HO OH",
+    place: "Sake Bar",
+    client: "HO OH",
+    category: "F&B",
+    type: "Sake Bar",
+    date: "2024",
+  },
+  {
     slug: "seonsim",
     name: "SEONSIM",
     place: "Mapo",
@@ -462,15 +461,6 @@ const entries: ProjectEntry[] = [
     area: "95㎡",
   },
   {
-    slug: "ho-oh",
-    name: "HO OH",
-    place: "Sake Bar",
-    client: "HO OH",
-    category: "F&B",
-    type: "Sake Bar",
-    date: "2024",
-  },
-  {
     slug: "ddeuso",
     name: "DDEUSO",
     place: "Dining",
@@ -478,6 +468,17 @@ const entries: ProjectEntry[] = [
     category: "F&B",
     type: "Dining",
     date: "2024",
+  },
+  {
+    slug: "oompook",
+    name: "OOMPOOK",
+    place: "Chungmu-ro",
+    client: "OOMPOOK",
+    category: "F&B",
+    type: "Dining & Bar",
+    location: "Jung-gu, Seoul",
+    date: "2024.11",
+    area: "61㎡",
   },
 ];
 
@@ -516,11 +517,8 @@ function build({ cover, sections, titleSuffix, ...info }: ProjectEntry): Project
   };
 }
 
-// 최신순으로 정렬해요. 날짜가 같으면 위 목록에 적은 순서를 지켜요.
-const sortKey = (date: string) => Number(date.replace(".", "").padEnd(6, "0"));
-export const projects = entries
-  .map(build)
-  .sort((a, b) => sortKey(b.date) - sortKey(a.date));
+// 스튜디오가 지정한 최신순을 유지해요. 날짜 표기는 정렬에 사용하지 않아요.
+export const projects = entries.map(build);
 
 // 프로젝트 분류예요. slug는 주소에 쓰여요. 예) /projects?category=retail
 export const categories = [
