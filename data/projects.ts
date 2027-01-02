@@ -99,6 +99,17 @@ const entries: ProjectEntry[] = [
     area: "39㎡",
   },
   {
+    slug: "hay-busan",
+    name: "HAY BUSAN",
+    place: "Busan",
+    client: "HAY",
+    category: "Retail",
+    type: "Retail Store",
+    location: "Busan, Korea",
+    date: "2026",
+    cover: "020.jpg",
+  },
+  {
     slug: "long-distance-club",
     name: "LONG DISTANCE CLUB",
     place: "Jeju",

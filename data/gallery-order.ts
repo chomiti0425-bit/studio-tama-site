@@ -20,6 +20,14 @@ export const galleryOrder: Record<string, string[]> = {
     "05.webp", "08.webp", "04.webp", "02.webp", "10.webp",
     "06.webp", "09.webp", "03.webp", "01.webp", "07.webp",
   ],
+  "hay-busan": [
+    "001.jpg", "002.jpg", "003.jpg", "022.jpg", "021.jpg",
+    "023.jpg", "024.jpg", "025.jpg", "027.jpg", "004.jpg",
+    "020.jpg", "026.jpg", "016.jpg", "005.jpg", "007.jpg",
+    "006.jpg", "008.jpg", "009.jpg", "010.jpg", "011.jpg",
+    "012.jpg", "013.jpg", "017.jpg", "018.jpg", "019.jpg",
+    "014.jpg", "015.jpg",
+  ],
   "long-distance-club": [
     "04.jpg", "04a.webp", "03d.webp", "03.jpg", "zz-add-002.webp",
     "03b.webp", "03a.webp", "zz-add-003.webp", "01a.webp", "01.jpg",
