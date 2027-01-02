@@ -352,6 +352,7 @@ const entries: ProjectEntry[] = [
     location: "Hanam-si, Gyeonggi-do",
     date: "2025.06",
     area: "125㎡",
+    cover: "15.jpg",
     concept: {
       title: "Vreak Free",
       lead: "Drawing a line under discomfort we took for granted.",
@@ -372,7 +373,7 @@ const entries: ProjectEntry[] = [
     },
     sections: [
       {
-        photos: ["02.jpg", "02a.webp"],
+        photos: ["01.jpg", "02.jpg", "02a.webp"],
       },
       {
         title: "Entrance News Media Wall",
@@ -380,7 +381,7 @@ const entries: ProjectEntry[] = [
       },
       {
         title: "Illuminated Bra Wall",
-        photos: ["09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg", "16.jpg", "17.jpg", "17a.webp", "18.jpg", "19.jpg"],
+        photos: ["09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "16.jpg", "17.jpg", "17a.webp", "18.jpg", "19.jpg"],
       },
     ],
   },
