@@ -128,6 +128,7 @@ const entries: ProjectEntry[] = [
     location: "Yeonsu-gu, Incheon",
     date: "2026.07",
     area: "1,122㎡",
+    cover: "19.jpg",
   },
   {
     slug: "hieta",
