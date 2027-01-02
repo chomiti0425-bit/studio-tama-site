@@ -403,6 +403,15 @@ export const photoSizes: Record<string, Record<string, [number, number, string?]
     "28.jpg": [3000,2000,"hd/28.webp"],
     "29.jpg": [2250,3000,"hd/29.webp"],
   },
+  "verish-shinsegae-gangnam": {
+    "01.webp": [2250,3000],
+    "02.webp": [2250,3000],
+    "03.webp": [2250,3000],
+    "04.webp": [2250,3000],
+    "05.webp": [2250,3000],
+    "06.webp": [2250,3000],
+    "07.webp": [2250,3000],
+  },
   "verish-starfield": {
     "01.jpg": [2250,3000,"hd/01.webp"],
     "02.jpg": [2000,3000,"hd/02.webp"],

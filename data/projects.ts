@@ -255,6 +255,18 @@ const entries: ProjectEntry[] = [
     area: "140㎡",
   },
   {
+    slug: "verish-shinsegae-gangnam",
+    name: "VERISH",
+    place: "Shinsegae Gangnam",
+    titleSuffix: "Shinsegae Gangnam",
+    client: "VERISH",
+    category: "Retail",
+    type: "Pop-up Retail",
+    location: "Seocho-gu, Seoul",
+    date: "2025.09",
+    area: "82㎡",
+  },
+  {
     slug: "verish-anguk",
     name: "VERISH",
     place: "Anguk Flagship Store",
