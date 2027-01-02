@@ -73,6 +73,7 @@ const entries: ProjectEntry[] = [
     category: "Retail",
     type: "Flagship Store",
     date: "2026.12",
+    cover: "06.webp",
   },
   {
     slug: "three-to-eighty",
