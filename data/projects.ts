@@ -13,6 +13,7 @@
 
 import { asset } from "@/lib/asset";
 import { photoSizes } from "./images.generated";
+import { galleryOrder } from "./gallery-order";
 
 export type ProjectImage = {
   src: string;
@@ -561,4 +562,17 @@ export function projectDate(project: Project) {
 // 모든 사진을 순서대로 모아요 (대표 사진 포함)
 export function allImages(project: Project) {
   return [project.cover, ...project.sections.flatMap((section) => section.images)];
+}
+
+// 상세 페이지 사진은 목록의 대표 사진과 별도로 편집해요.
+// 새 촬영본이 추가되면 지정 순서 뒤에 표시되므로 사진이 누락되지 않아요.
+export function getProjectGallery(project: Project): ProjectImage[] {
+  const order = galleryOrder[project.slug];
+  if (!order) return allImages(project);
+  const files = Object.keys(photoSizes[project.slug] ?? {});
+  const available = new Set(files);
+  const curated = [...new Set(order.filter((file) => available.has(file)))];
+  const seen = new Set(curated);
+  return [...curated, ...files.filter((file) => !seen.has(file))]
+    .map((file) => photo(project.slug, file));
 }

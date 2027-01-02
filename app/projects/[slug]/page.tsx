@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "@/data/projects";
+import { getProject, getProjectGallery, projects } from "@/data/projects";
 import { pressFor } from "@/data/press";
 import ProjectSections from "../../_components/ProjectSections";
 import Lang from "../../_components/Lang";
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
     { label: "Photo", value: project.photo },
   ].filter((detail) => detail.value);
 
-  const gallery = [{ images: [project.cover] }, ...project.sections];
+  const gallery = [{ images: getProjectGallery(project) }];
 
   return (
     <main className="project-view flex-1 text-[14px] font-normal">
