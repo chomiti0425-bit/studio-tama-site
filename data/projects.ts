@@ -448,6 +448,7 @@ const entries: ProjectEntry[] = [
     category: "F&B",
     type: "Sake Bar",
     date: "2024",
+    cover: "04.webp",
   },
   {
     slug: "seonsim",
