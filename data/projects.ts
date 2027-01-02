@@ -479,6 +479,7 @@ const entries: ProjectEntry[] = [
     location: "Jung-gu, Seoul",
     date: "2024.11",
     area: "61㎡",
+    cover: "04-retouched.webp",
   },
 ];
 
