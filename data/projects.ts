@@ -459,6 +459,7 @@ const entries: ProjectEntry[] = [
     location: "Mapo-gu, Seoul",
     date: "2024.05",
     area: "95㎡",
+    cover: "06.jpg",
   },
   {
     slug: "ddeuso",
